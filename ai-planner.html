@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Planner - ShaadiBazaar</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo" onclick="goHome()">
+                <h1>💍 ShaadiBazaar</h1>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-profile">👤 Profile</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>🤖 AI Wedding Planner</h2>
+        <p class="subtitle">Let AI help you plan your perfect wedding</p>
+
+        <!-- Budget Calculator -->
+        <section class="planner-section">
+            <h3>Budget Planner</h3>
+            <div class="budget-form">
+                <label>Total Budget (₹)</label>
+                <input type="number" id="budgetInput" placeholder="Enter your budget" class="input-field">
+                <label>Number of Guests</label>
+                <input type="number" id="guestCount" placeholder="Expected guests" class="input-field">
+                <button class="btn-primary" onclick="calculateBudget()">Calculate Budget Breakdown</button>
+            </div>
+            <div id="budgetBreakdown" class="budget-breakdown">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+
+        <!-- Wedding Checklist -->
+        <section class="planner-section">
+            <h3>Wedding Checklist</h3>
+            <div class="checklist" id="weddingChecklist">
+                <div class="checklist-item">
+                    <input type="checkbox" id="checklist1">
+                    <label for="checklist1">Book Venue</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="checklist2">
+                    <label for="checklist2">Hire Catering</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="checklist3">
+                    <label for="checklist3">Book Photography</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="checklist4">
+                    <label for="checklist4">Arrange Decoration</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="checklist5">
+                    <label for="checklist5">DJ & Music</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="checklist6">
+                    <label for="checklist6">Makeup & Hair</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="checklist7">
+                    <label for="checklist7">Transport Arrangements</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="checklist8">
+                    <label for="checklist8">Send Invitations</label>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline -->
+        <section class="planner-section">
+            <h3>Wedding Timeline</h3>
+            <div class="timeline" id="timeline">
+                <div class="timeline-item">
+                    <span class="timeline-date">6 months before</span>
+                    <p>Start planning, decide budget, send save-the-dates</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">4 months before</span>
+                    <p>Book venue, catering, and photography</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">2 months before</span>
+                    <p>Confirm all vendors, send formal invitations</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">1 month before</span>
+                    <p>Final confirmations, arrange transport, decor finalization</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">1 week before</span>
+                    <p>Final vendor meetings, confirm RSVPs, last-minute adjustments</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">Wedding Day</span>
+                    <p>Enjoy your special day!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guest Management -->
+        <section class="planner-section">
+            <h3>Guest Management</h3>
+            <div class="guest-management">
+                <input type="text" placeholder="Guest name" class="input-field">
+                <input type="email" placeholder="Guest email" class="input-field">
+                <select class="filter-select">
+                    <option>Bride Side</option>
+                    <option>Groom Side</option>
+                    <option>Friends</option>
+                </select>
+                <button class="btn-primary" onclick="addGuest()">Add Guest</button>
+            </div>
+            <div id="guestList" class="guest-list">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+
+        <!-- AI Chatbot -->
+        <section class="planner-section">
+            <h3>💬 AI Wedding Assistant</h3>
+            <div class="chatbot-container">
+                <div class="chatbot-messages" id="chatMessages">
+                    <div class="message bot-message">
+                        <p>Hi! 👋 I'm your AI Wedding Assistant. Ask me anything about wedding planning!</p>
+                    </div>
+                </div>
+                <div class="chatbot-input">
+                    <input type="text" id="chatInput" placeholder="Ask me anything..." class="input-field">
+                    <button class="btn-primary" onclick="sendMessage()">Send</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vendor Recommendations -->
+        <section class="planner-section">
+            <h3>AI-Recommended Vendors</h3>
+            <button class="btn-primary" onclick="getRecommendations()">Get Smart Recommendations</button>
+            <div id="recommendations" class="recommendations-grid">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 ShaadiBazaar. All Rights Reserved.</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/ai-planner.js"></script>
+</body>
+</html>

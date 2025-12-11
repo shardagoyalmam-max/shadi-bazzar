@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal - ShaadiBazaar</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo" onclick="goHome()">
+                <h1>💍 ShaadiBazaar Admin</h1>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-logout" onclick="logout()">🚪 Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="admin-profile">
+                <div class="avatar">👨‍💼</div>
+                <h3>Admin Panel</h3>
+                <p>System Administrator</p>
+            </div>
+            <nav class="dashboard-nav">
+                <button class="dashboard-nav-item active" onclick="switchTab('dashboard')">📊 Dashboard</button>
+                <button class="dashboard-nav-item" onclick="switchTab('vendors')">🏢 Manage Vendors</button>
+                <button class="dashboard-nav-item" onclick="switchTab('orders')">📦 Orders</button>
+                <button class="dashboard-nav-item" onclick="switchTab('users')">👥 Users</button>
+                <button class="dashboard-nav-item" onclick="switchTab('payments')">💳 Payments</button>
+                <button class="dashboard-nav-item" onclick="switchTab('reports')">📈 Reports</button>
+                <button class="dashboard-nav-item" onclick="switchTab('settings')">⚙️ Settings</button>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <!-- Dashboard Tab -->
+            <section id="dashboard" class="tab-content active">
+                <h2>Admin Dashboard</h2>
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <h4>Total Users</h4>
+                        <p class="stat-number" id="totalUsers">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Total Vendors</h4>
+                        <p class="stat-number" id="totalVendors">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Total Orders</h4>
+                        <p class="stat-number" id="totalOrders">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Total Revenue</h4>
+                        <p class="stat-number" id="totalRevenue">₹0</p>
+                    </div>
+                </div>
+                <div id="dashboardChart" class="chart-container">
+                    <!-- Charts will be displayed here -->
+                </div>
+            </section>
+
+            <!-- Vendors Tab -->
+            <section id="vendors" class="tab-content">
+                <h2>Manage Vendors</h2>
+                <button class="btn-primary" onclick="addVendor()">➕ Add Vendor</button>
+                <table class="admin-table">
+                    <tr>
+                        <th>Vendor ID</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Rating</th>
+                        <th>Actions</th>
+                    </tr>
+                    <tbody id="vendorsList">
+                        <!-- Dynamically populated -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Orders Tab -->
+            <section id="orders" class="tab-content">
+                <h2>All Orders</h2>
+                <table class="admin-table">
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                    <tbody id="ordersList">
+                        <!-- Dynamically populated -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Users Tab -->
+            <section id="users" class="tab-content">
+                <h2>Manage Users</h2>
+                <table class="admin-table">
+                    <tr>
+                        <th>User ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                    <tbody id="usersList">
+                        <!-- Dynamically populated -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Payments Tab -->
+            <section id="payments" class="tab-content">
+                <h2>Payment Management</h2>
+                <table class="admin-table">
+                    <tr>
+                        <th>Payment ID</th>
+                        <th>Amount</th>
+                        <th>Method</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                    <tbody id="paymentsList">
+                        <!-- Dynamically populated -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Reports Tab -->
+            <section id="reports" class="tab-content">
+                <h2>System Reports</h2>
+                <div class="reports-section">
+                    <button class="btn-primary" onclick="generateReport('revenue')">Generate Revenue Report</button>
+                    <button class="btn-primary" onclick="generateReport('users')">Generate User Report</button>
+                    <button class="btn-primary" onclick="generateReport('vendors')">Generate Vendor Report</button>
+                </div>
+                <div id="reportData" class="report-data">
+                    <!-- Reports will be displayed here -->
+                </div>
+            </section>
+
+            <!-- Settings Tab -->
+            <section id="settings" class="tab-content">
+                <h2>System Settings</h2>
+                <form class="admin-settings">
+                    <label>Platform Commission (%)</label>
+                    <input type="number" id="commission" class="input-field" value="5">
+                    
+                    <label>Maintenance Mode</label>
+                    <select class="filter-select">
+                        <option>Off</option>
+                        <option>On</option>
+                    </select>
+                    
+                    <label>Max Upload Size (MB)</label>
+                    <input type="number" id="uploadSize" class="input-field" value="50">
+                    
+                    <button type="button" class="btn-primary" onclick="saveAdminSettings()">Save Settings</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 ShaadiBazaar. All Rights Reserved.</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/admin-portal.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - ShaadiBazaar</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo" onclick="goHome()">
+                <h1>💍 ShaadiBazaar</h1>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-logout" onclick="logout()">🚪 Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="user-profile">
+                <div class="avatar">👤</div>
+                <h3 id="userName">User Name</h3>
+                <p id="userEmail">user@example.com</p>
+            </div>
+            <nav class="dashboard-nav">
+                <button class="dashboard-nav-item active" onclick="switchTab('bookings')">📋 My Bookings</button>
+                <button class="dashboard-nav-item" onclick="switchTab('wishlist')">❤️ Wishlist</button>
+                <button class="dashboard-nav-item" onclick="switchTab('invoices')">📄 Invoices</button>
+                <button class="dashboard-nav-item" onclick="switchTab('events')">📅 Upcoming Events</button>
+                <button class="dashboard-nav-item" onclick="switchTab('settings')">⚙️ Settings</button>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <!-- Bookings Tab -->
+            <section id="bookings" class="tab-content active">
+                <h2>My Bookings</h2>
+                <div class="bookings-list" id="bookingsList">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+
+            <!-- Wishlist Tab -->
+            <section id="wishlist" class="tab-content">
+                <h2>My Wishlist</h2>
+                <div class="wishlist-grid" id="wishlistGrid">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+
+            <!-- Invoices Tab -->
+            <section id="invoices" class="tab-content">
+                <h2>Invoices & Receipts</h2>
+                <div class="invoices-list" id="invoicesList">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+
+            <!-- Events Tab -->
+            <section id="events" class="tab-content">
+                <h2>Upcoming Events</h2>
+                <div class="events-list" id="eventsList">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+
+            <!-- Settings Tab -->
+            <section id="settings" class="tab-content">
+                <h2>Account Settings</h2>
+                <form class="settings-form">
+                    <label>Full Name</label>
+                    <input type="text" id="settingsName" class="input-field">
+                    
+                    <label>Email</label>
+                    <input type="email" id="settingsEmail" class="input-field">
+                    
+                    <label>Phone Number</label>
+                    <input type="tel" id="settingsPhone" class="input-field">
+                    
+                    <label>Address</label>
+                    <textarea id="settingsAddress" class="input-field"></textarea>
+                    
+                    <button type="button" class="btn-primary" onclick="saveSettings()">Save Changes</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 ShaadiBazaar. All Rights Reserved.</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/user-dashboard.js"></script>
+</body>
+</html>

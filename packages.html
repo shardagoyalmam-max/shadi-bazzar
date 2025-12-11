@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packages - ShaadiBazaar</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo" onclick="goHome()">
+                <h1>💍 ShaadiBazaar</h1>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-cart">🛒 Cart</button>
+                <button class="btn-profile">👤 Profile</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>Our Packages</h2>
+        <p class="subtitle">Choose the perfect package for your wedding</p>
+
+        <div class="packages-grid large">
+            <!-- Bronze Package -->
+            <div class="package-card bronze">
+                <div class="package-badge">BRONZE</div>
+                <h3>Bronze Package</h3>
+                <p class="price">₹50,000</p>
+                <ul class="features">
+                    <li>✓ Basic vendor access</li>
+                    <li>✓ Up to 50 vendors</li>
+                    <li>✓ Chat support</li>
+                    <li>✓ PDF invoices</li>
+                    <li>✓ 1 month access</li>
+                </ul>
+                <button class="btn-primary" onclick="selectPackage('bronze')">Select Package</button>
+            </div>
+
+            <!-- Silver Package -->
+            <div class="package-card silver">
+                <div class="package-badge">SILVER</div>
+                <h3>Silver Package</h3>
+                <p class="price">₹1,50,000</p>
+                <ul class="features">
+                    <li>✓ All Bronze features</li>
+                    <li>✓ Unlimited vendors</li>
+                    <li>✓ AI Planner</li>
+                    <li>✓ Priority support</li>
+                    <li>✓ 3 months access</li>
+                </ul>
+                <button class="btn-primary" onclick="selectPackage('silver')">Select Package</button>
+            </div>
+
+            <!-- Gold Package -->
+            <div class="package-card gold">
+                <div class="package-badge">GOLD</div>
+                <h3>Gold Package</h3>
+                <p class="price">₹3,00,000</p>
+                <ul class="features">
+                    <li>✓ All Silver features</li>
+                    <li>✓ AI Chatbot</li>
+                    <li>✓ Dedicated manager</li>
+                    <li>✓ Video calls</li>
+                    <li>✓ 6 months access</li>
+                </ul>
+                <button class="btn-primary" onclick="selectPackage('gold')">Select Package</button>
+            </div>
+
+            <!-- Platinum Package -->
+            <div class="package-card platinum">
+                <div class="package-badge">PLATINUM</div>
+                <h3>Platinum Package</h3>
+                <p class="price">₹5,00,000</p>
+                <ul class="features">
+                    <li>✓ All Gold features</li>
+                    <li>✓ Exclusive vendors</li>
+                    <li>✓ White-glove service</li>
+                    <li>✓ 24/7 concierge</li>
+                    <li>✓ 1 year access</li>
+                </ul>
+                <button class="btn-primary" onclick="selectPackage('platinum')">Select Package</button>
+            </div>
+        </div>
+
+        <!-- Features Comparison -->
+        <section class="features-comparison">
+            <h3>Features Comparison</h3>
+            <table class="comparison-table">
+                <tr>
+                    <th>Feature</th>
+                    <th>Bronze</th>
+                    <th>Silver</th>
+                    <th>Gold</th>
+                    <th>Platinum</th>
+                </tr>
+                <tr>
+                    <td>Vendor Access</td>
+                    <td>Up to 50</td>
+                    <td>Unlimited</td>
+                    <td>Unlimited</td>
+                    <td>Unlimited + Exclusive</td>
+                </tr>
+                <tr>
+                    <td>AI Planner</td>
+                    <td>❌</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                </tr>
+                <tr>
+                    <td>AI Chatbot</td>
+                    <td>❌</td>
+                    <td>❌</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                </tr>
+                <tr>
+                    <td>Video Calls</td>
+                    <td>❌</td>
+                    <td>❌</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                </tr>
+                <tr>
+                    <td>Dedicated Manager</td>
+                    <td>❌</td>
+                    <td>❌</td>
+                    <td>✓</td>
+                    <td>✓</td>
+                </tr>
+                <tr>
+                    <td>24/7 Support</td>
+                    <td>❌</td>
+                    <td>❌</td>
+                    <td>❌</td>
+                    <td>✓</td>
+                </tr>
+            </table>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 ShaadiBazaar. All Rights Reserved.</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/packages.js"></script>
+</body>
+</html>

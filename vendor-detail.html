@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Details - ShaadiBazaar</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo" onclick="goHome()">
+                <h1>💍 ShaadiBazaar</h1>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-cart">🛒 Cart</button>
+                <button class="btn-profile">👤 Profile</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Vendor Header -->
+        <div class="vendor-header">
+            <div class="vendor-gallery" id="vendorGallery">
+                <img src="../assets/images/vendor-placeholder.jpg" alt="Vendor" class="main-image">
+            </div>
+            
+            <div class="vendor-info">
+                <h2 id="vendorName">Vendor Name</h2>
+                <div class="rating">⭐ 4.8 (150 reviews)</div>
+                <p id="vendorDescription">Vendor description goes here</p>
+                
+                <!-- Buttons -->
+                <div class="vendor-actions">
+                    <button class="btn-primary" onclick="openChat()">💬 Chat</button>
+                    <button class="btn-secondary" onclick="openCall()">📞 Call</button>
+                    <button class="btn-secondary" onclick="toggleWishlist()">❤️ Wishlist</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Packages Section -->
+        <section class="packages-section">
+            <h3>Available Packages</h3>
+            <div class="packages-grid" id="packagesGrid">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+
+        <!-- Availability Calendar -->
+        <section class="calendar-section">
+            <h3>Check Availability</h3>
+            <input type="date" id="availabilityDate" class="date-input">
+            <button class="btn-primary" onclick="checkAvailability()">Check Availability</button>
+            <p id="availabilityStatus"></p>
+        </section>
+
+        <!-- Live Map -->
+        <section class="map-section">
+            <h3>Location</h3>
+            <div id="liveMap" class="live-map">
+                <iframe src="https://www.google.com/maps/embed?pb=..." width="100%" height="400" frameborder="0" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section class="reviews-section">
+            <h3>Customer Reviews</h3>
+            <div class="reviews-list" id="reviewsList">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 ShaadiBazaar. All Rights Reserved.</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/vendor-detail.js"></script>
+</body>
+</html>

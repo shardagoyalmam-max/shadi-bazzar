@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Dashboard - ShaadiBazaar</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo" onclick="goHome()">
+                <h1>💍 ShaadiBazaar Vendor</h1>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-logout" onclick="logout()">🚪 Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="vendor-profile">
+                <div class="avatar">🏢</div>
+                <h3 id="vendorName">Vendor Name</h3>
+                <p id="vendorCategory">Category</p>
+            </div>
+            <nav class="dashboard-nav">
+                <button class="dashboard-nav-item active" onclick="switchTab('orders')">📦 Orders</button>
+                <button class="dashboard-nav-item" onclick="switchTab('calendar')">📅 Calendar</button>
+                <button class="dashboard-nav-item" onclick="switchTab('payments')">💰 Payments</button>
+                <button class="dashboard-nav-item" onclick="switchTab('packages')">📋 Packages</button>
+                <button class="dashboard-nav-item" onclick="switchTab('notifications')">🔔 Notifications</button>
+                <button class="dashboard-nav-item" onclick="switchTab('analytics')">📊 Analytics</button>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <!-- Orders Tab -->
+            <section id="orders" class="tab-content active">
+                <h2>Pending Orders</h2>
+                <div class="orders-list" id="ordersList">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+
+            <!-- Calendar Tab -->
+            <section id="calendar" class="tab-content">
+                <h2>Availability Calendar</h2>
+                <input type="date" class="date-input">
+                <select class="filter-select">
+                    <option>Mark as Available</option>
+                    <option>Mark as Unavailable</option>
+                </select>
+                <button class="btn-primary">Update Calendar</button>
+                <div id="vendorCalendar" class="vendor-calendar">
+                    <!-- Calendar will be displayed here -->
+                </div>
+            </section>
+
+            <!-- Payments Tab -->
+            <section id="payments" class="tab-content">
+                <h2>Payment History</h2>
+                <div class="payments-summary">
+                    <div class="summary-card">
+                        <h4>Total Earnings</h4>
+                        <p class="amount" id="totalEarnings">₹0</p>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Pending Amount</h4>
+                        <p class="amount" id="pendingAmount">₹0</p>
+                    </div>
+                </div>
+                <table class="payments-table">
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                    </tr>
+                    <tbody id="paymentsList">
+                        <!-- Dynamically populated -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Packages Tab -->
+            <section id="packages" class="tab-content">
+                <h2>Manage Packages</h2>
+                <button class="btn-primary" onclick="addPackage()">➕ Add New Package</button>
+                <div id="packagesList" class="packages-list">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+
+            <!-- Notifications Tab -->
+            <section id="notifications" class="tab-content">
+                <h2>Notifications</h2>
+                <div id="notificationsList" class="notifications-list">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+
+            <!-- Analytics Tab -->
+            <section id="analytics" class="tab-content">
+                <h2>Performance Analytics</h2>
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h4>Total Bookings</h4>
+                        <p class="stat" id="totalBookings">0</p>
+                    </div>
+                    <div class="analytics-card">
+                        <h4>Average Rating</h4>
+                        <p class="stat" id="avgRating">0</p>
+                    </div>
+                    <div class="analytics-card">
+                        <h4>Profile Views</h4>
+                        <p class="stat" id="profileViews">0</p>
+                    </div>
+                    <div class="analytics-card">
+                        <h4>Conversion Rate</h4>
+                        <p class="stat" id="conversionRate">0%</p>
+                    </div>
+                </div>
+                <div id="analyticsChart" class="chart-container">
+                    <!-- Chart will be displayed here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 ShaadiBazaar. All Rights Reserved.</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/vendor-dashboard.js"></script>
+</body>
+</html>

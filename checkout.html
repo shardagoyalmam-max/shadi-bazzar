@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - ShaadiBazaar</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo" onclick="goHome()">
+                <h1>💍 ShaadiBazaar</h1>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container checkout-container">
+        <h2>Checkout</h2>
+
+        <!-- Delivery Address -->
+        <section class="checkout-section">
+            <h3>Delivery Address</h3>
+            <form id="addressForm">
+                <input type="text" placeholder="Full Name" required class="input-field">
+                <input type="email" placeholder="Email" required class="input-field">
+                <input type="tel" placeholder="Phone Number" required class="input-field">
+                <textarea placeholder="Full Address" required class="input-field"></textarea>
+                <input type="text" placeholder="City" required class="input-field">
+                <input type="text" placeholder="Pincode" required class="input-field">
+            </form>
+        </section>
+
+        <!-- Wedding Date Selection -->
+        <section class="checkout-section">
+            <h3>Wedding Date</h3>
+            <input type="date" id="weddingDate" class="date-input" required>
+        </section>
+
+        <!-- Payment Method -->
+        <section class="checkout-section">
+            <h3>Select Payment Method</h3>
+            <div class="payment-methods">
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="upi" checked>
+                    <span>💳 UPI</span>
+                </label>
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="card">
+                    <span>🏦 Credit/Debit Card</span>
+                </label>
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="wallet">
+                    <span>👛 Digital Wallet</span>
+                </label>
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="field-executive">
+                    <span>👔 Field Executive (COD)</span>
+                </label>
+            </div>
+        </section>
+
+        <!-- Order Summary -->
+        <section class="checkout-section">
+            <h3>Order Summary</h3>
+            <div id="orderSummary">
+                <!-- Dynamically populated -->
+            </div>
+            <button class="btn-primary full-width" onclick="processPayment()">Complete Payment</button>
+        </section>
+
+        <!-- Invoice Preview -->
+        <section class="checkout-section">
+            <h3>Invoice Preview</h3>
+            <button class="btn-secondary" onclick="generatePDF()">📄 Generate PDF Invoice</button>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 ShaadiBazaar. All Rights Reserved.</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/checkout.js"></script>
+</body>
+</html>

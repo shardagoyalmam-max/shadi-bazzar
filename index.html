@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShaadiBazaar - Wedding Marketplace</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <h1>💍 ShaadiBazaar</h1>
+            </div>
+            <div class="nav-search">
+                <input type="text" placeholder="Search vendors, services..." class="search-input">
+                <button class="search-btn">🔍</button>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-date-picker">📅 Select Date</button>
+                <button class="btn-cart">🛒 Cart (0)</button>
+                <button class="btn-profile">👤 Profile</button>
+                <button class="btn-login">Login/Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Quick Access Buttons -->
+    <div class="quick-access">
+        <button class="quick-btn" onclick="navigateTo('payment')">💳 Payment</button>
+        <button class="quick-btn" onclick="navigateTo('packages')">📦 Packages</button>
+        <button class="quick-btn" onclick="navigateTo('ai-planner')">🤖 AI Planner</button>
+        <button class="quick-btn" onclick="navigateTo('bookings')">📋 My Bookings</button>
+        <button class="quick-btn" onclick="navigateTo('help')">❓ Help</button>
+    </div>
+
+    <!-- Hero Banner with Video Background -->
+    <section class="hero-banner">
+        <video autoplay muted loop class="hero-video">
+            <source src="../assets/videos/wedding-banner.mp4" type="video/mp4">
+        </video>
+        <div class="hero-content">
+            <h2>Make Your Wedding Dreams Come True</h2>
+            <p>Find the perfect vendors for your special day</p>
+            <button class="btn-explore">Explore Now</button>
+        </div>
+    </section>
+
+    <!-- Featured Vendors Section -->
+    <section class="featured-section">
+        <h3>Featured Vendors</h3>
+        <div class="featured-vendors" id="featuredVendors">
+            <!-- Dynamically populated -->
+        </div>
+    </section>
+
+    <!-- Categories Slider -->
+    <section class="categories-section">
+        <h3>Browse by Category</h3>
+        <div class="categories-slider" id="categoriesSlider">
+            <div class="category-card" onclick="navigateTo('category/tent')">
+                <div class="category-icon">⛺</div>
+                <p>Tent & Decor</p>
+            </div>
+            <div class="category-card" onclick="navigateTo('category/catering')">
+                <div class="category-icon">🍽️</div>
+                <p>Catering</p>
+            </div>
+            <div class="category-card" onclick="navigateTo('category/venue')">
+                <div class="category-icon">🏰</div>
+                <p>Venue</p>
+            </div>
+            <div class="category-card" onclick="navigateTo('category/decoration')">
+                <div class="category-icon">🎨</div>
+                <p>Decoration</p>
+            </div>
+            <div class="category-card" onclick="navigateTo('category/dj')">
+                <div class="category-icon">🎵</div>
+                <p>DJ & Music</p>
+            </div>
+            <div class="category-card" onclick="navigateTo('category/makeup')">
+                <div class="category-icon">💄</div>
+                <p>Makeup & Hair</p>
+            </div>
+            <div class="category-card" onclick="navigateTo('category/photography')">
+                <div class="category-icon">📸</div>
+                <p>Photography</p>
+            </div>
+            <div class="category-card" onclick="navigateTo('category/jewellery')">
+                <div class="category-icon">💎</div>
+                <p>Jewellery</p>
+            </div>
+            <div class="category-card" onclick="navigateTo('category/transport')">
+                <div class="category-icon">🚗</div>
+                <p>Transport</p>
+            </div>
+            <div class="category-card" onclick="navigateTo('category/staff')">
+                <div class="category-icon">👔</div>
+                <p>Staff</p>
+            </div>
+            <div class="category-card" onclick="navigateTo('category/add-ons')">
+                <div class="category-icon">✨</div>
+                <p>Add-ons</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About ShaadiBazaar</h4>
+                <p>Your one-stop marketplace for all wedding needs</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">Twitter</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ShaadiBazaar. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Date Picker Modal -->
+    <div class="modal" id="datePickerModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('datePickerModal')">&times;</span>
+            <h3>Select Wedding Date</h3>
+            <input type="date" id="weddingDate" class="date-input">
+            <button class="btn-primary" onclick="setWeddingDate()">Confirm</button>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('loginModal')">&times;</span>
+            <h3>Login / Sign Up</h3>
+            <input type="email" placeholder="Email" class="input-field">
+            <input type="password" placeholder="Password" class="input-field">
+            <button class="btn-primary" onclick="showNotification('Logging in...')">Login</button>
+            <p>Don't have account? <a href="#" onclick="showNotification('Sign up feature coming soon!')">Sign Up</a></p>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/navigation.js"></script>
+</body>
+</html>

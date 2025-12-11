@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - ShaadiBazaar</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo" onclick="goHome()">
+                <h1>💍 ShaadiBazaar</h1>
+            </div>
+            <div class="nav-search">
+                <input type="text" placeholder="Search vendors..." class="search-input">
+                <button class="search-btn">🔍</button>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-cart">🛒 Cart (0)</button>
+                <button class="btn-profile">👤 Profile</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="page-header">
+            <h2>All Categories</h2>
+            <p>Choose your wedding service category</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-section">
+            <label>Price Range</label>
+            <input type="range" min="0" max="500000" class="filter-slider">
+            
+            <label>Location</label>
+            <select class="filter-select">
+                <option>All Cities</option>
+                <option>Delhi</option>
+                <option>Mumbai</option>
+                <option>Bangalore</option>
+            </select>
+
+            <label>Rating</label>
+            <select class="filter-select">
+                <option>All Ratings</option>
+                <option>4+ Stars</option>
+                <option>3+ Stars</option>
+            </select>
+
+            <label>Availability</label>
+            <select class="filter-select">
+                <option>Any Date</option>
+                <option>Available Soon</option>
+                <option>Next Month</option>
+            </select>
+        </div>
+
+        <!-- Categories Grid -->
+        <div class="categories-grid" id="categoriesGrid">
+            <!-- Dynamically populated -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 ShaadiBazaar. All Rights Reserved.</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/categories.js"></script>
+</body>
+</html>
